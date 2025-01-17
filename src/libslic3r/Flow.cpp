@@ -148,15 +148,15 @@ Flow Flow::new_from_config_width(FlowRole role, const ConfigOptionFloatOrPercent
 Flow Flow::with_spacing(float new_spacing) const
 {
     Flow out = *this;
+    float gap          = m_spacing - m_width;
+    auto  new_diameter = new_spacing - gap;
     if (m_bridge) {
         // Diameter of the rounded extrusion.
         assert(m_width == m_height);
-        float gap          = m_spacing - m_width;
-        auto  new_diameter = new_spacing - gap;
-        out.m_width        = out.m_height = new_diameter;
+        out.m_width = out.m_height = new_diameter;
     } else {
         assert(m_width >= m_height);
-        out.m_width += new_spacing - m_spacing;
+        out.m_width = new_diameter;
         if (out.m_width < out.m_height)
             throw Slic3r::InvalidArgument("Invalid spacing supplied to Flow::with_spacing()");
     }
