@@ -698,6 +698,19 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloat(1));
 
+    def = this->add("bridge_width", coFloatOrPercent);
+    def->label = L("Bridge width");
+    def->category = L("Advanced");
+    def->tooltip = L("This sets the width of bridges, but it is not implemented with thick bridges. "
+                   "The idea is that by using smaller width for bridge extrusion (0.375) than is extruder (0.4), "
+                   "the the bridge will fuse together as the nozzle slightly touches the previous extrusions. "
+                   "This can prevent 'stringy' bridges and can create one solid layer.");
+    def->sidetext = L("mm or %");
+    def->min = 0;
+    def->max_literal = 50;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(93.75, true));
+
     def = this->add("top_one_perimeter_type", coEnum);
     def->label = L("Single perimeter on top surfaces");
     def->category = L("Layers and Perimeters");
