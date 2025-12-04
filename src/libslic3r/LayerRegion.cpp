@@ -119,7 +119,7 @@ void LayerRegion::make_perimeters(
     PerimeterGenerator::Parameters params(
         this->layer()->height,
         int(this->layer()->id()),
-        this->flow(frPerimeter),
+        this->bridging_flow(frPerimeter),
         this->flow(frExternalPerimeter),
         this->bridging_flow(frPerimeter),
         this->flow(frSolidInfill),
